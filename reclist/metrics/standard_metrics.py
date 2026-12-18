@@ -411,7 +411,7 @@ def sample_misses_at_k(y_preds, y_test, x_test=None, k=3, size=3):
 
 
 def coverage_at_k(y_preds, product_data, k=3):
-    pred_skus = set(itertools.chain.from_iterable(y_preds[:k]))
+    pred_skus = set(itertools.chain.from_iterable(row[:k] for row in y_preds))
     all_skus = set(product_data.keys())
     nb_overlap_skus = len(pred_skus.intersection(all_skus))
 
